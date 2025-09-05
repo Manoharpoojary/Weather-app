@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="/styles/index.css" rel="stylesheet"/>
+    <title>Document</title>
+    <form method="post" >
+        <input type="text" name="city" placeholder="enter City name"/>
+        <input type="submit" formaction="/submit"/>
+    </form>
+    <div>
+        <% if(locals.data){ %>
+            <h1>City : <%= data.name %></h1>
+            <h1>Weather : <%=data.weather[0].main %></h1>
+            <h1>Speed : <%=data.wind.speed %> m/s</h1>
+            <h1>Temperature : <%= Math.floor((data.main.temp)-273) %> °C</h1>
+            <h1>Humidity : <%= data.main.humidity %></h1>
+        <%}%>
+        <% if(locals.error){ %>
+            <h1><%=error  %></h1>
+            <% } %>
+    </div>
+    
+</head>
+<body>
+    
+</body>
+</html>
